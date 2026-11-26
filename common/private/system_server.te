@@ -23,3 +23,9 @@ set_prop(system_server, xtra_control_prop)
 
 # Miku-Picked UI: stage the Play Integrity props that bionic serves to DroidGuard
 set_prop(system_server, pif_prop)
+
+# [PenguinOS] DeX: turning DeX on in Penguin Laboratory sets the desktop experience property
+# (persist.wm.debug.desktop_experience_devopts, frameworks PickedDexSync)
+userdebug_or_eng(`
+  set_prop(system_server, persist_wm_debug_prop)
+')
