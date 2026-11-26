@@ -35,3 +35,12 @@ userdebug_or_eng(`
 # Allow Settings (Picked features > Ad blocker) to write the merged hosts file and switch it
 allow system_app picked_adblock_file:dir rw_dir_perms;
 allow system_app picked_adblock_file:file create_file_perms;
+
+# Allow Settings (System update > local update) to stage an OTA zip in /data/ota_package and hand
+# it to recovery (RecoverySystem.installPackage writes /cache/recovery/uncrypt_file itself)
+allow system_app ota_package_file:dir rw_dir_perms;
+allow system_app ota_package_file:file create_file_perms;
+allow system_app cache_file:dir r_dir_perms;
+allow system_app cache_recovery_file:dir rw_dir_perms;
+allow system_app cache_recovery_file:file create_file_perms;
+allow system_app recovery_service:service_manager find;
